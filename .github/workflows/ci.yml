@@ -21,14 +21,9 @@ jobs:
       with:
         node-version: '20'
 
-    # 3. Автоматическая проверка (валидация файлов)
-    - name: Run HTML and JS Checks
-      run: |
-        echo "Проверка синтаксиса файлов..."
-        test -s index.html && echo "index.html - OK"
-        test -s style.css && echo "style.css - OK"
-        test -s cart.js && echo "cart.js - OK"
-        echo "Все проверки пройдены!"
+     # 3. Намеренная ошибка для проверки CI
+ - name: Run HTML and JS Checks
+   run: exit 1
 
     # 4. Публикация/Сохранение результата (Артефакт)
     - name: Upload Build Artifact
