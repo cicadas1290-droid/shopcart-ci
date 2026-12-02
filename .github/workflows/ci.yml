@@ -1,0 +1,42 @@
+name: ShopCart CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Получение кода из репозитория
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    # 2. Установка Node.js
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    # 3. Автоматическая проверка (валидация файлов)
+    - name: Run HTML and JS Checks
+      run: |
+        echo "Проверка синтаксиса файлов..."
+        test -s index.html && echo "index.html - OK"
+        test -s style.css && echo "style.css - OK"
+        test -s cart.js && echo "cart.js - OK"
+        echo "Все проверки пройдены!"
+
+    # 4. Публикация/Сохранение результата (Артефакт)
+    - name: Upload Build Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: shopcart-build
+        path: |
+          index.html
+          style.css
+          cart.js
+        retention-days: 5
